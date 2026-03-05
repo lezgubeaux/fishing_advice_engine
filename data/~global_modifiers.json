@@ -1,0 +1,18 @@
+{
+	"water_clarity": {
+		"clear": ["natural", "silver", "pearl"],
+		"slightly_stained": ["UV perch", "motor_oil"],
+		"stained": ["chartreuse", "firetiger"],
+		"muddy": ["black", "dark_purple"]
+	},
+	"temperature": {
+		"low": { "shift_depth": "deeper" },
+		"medium": { "shift_depth": "none" },
+		"high": { "shift_depth": "shallower" }
+	},
+	"river_level": {
+		"low": { "distance": "short" },
+		"middle": { "distance": "medium" },
+		"high": { "distance": "long" }
+	}
+}

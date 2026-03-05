@@ -1,0 +1,86 @@
+{
+	"zander": {
+		"base_size_cm": [7, 12],
+		"season_size_adjustments": {
+			"spring": [7, 11],
+			"summer": [7, 10],
+			"autumn": [8, 15],
+			"winter": [6, 12]
+		},
+		"depth_pref": ["mid", "deep"],
+		"retrieve": "slow_to_medium",
+		"vibration": "medium",
+		"active_light": ["dusk_dawn", "night"],
+		"rattle": false
+	},
+	"pike": {
+		"base_size_cm": [12, 20],
+		"season_size_adjustments": {
+			"spring": [10, 18],
+			"summer": [8, 16],
+			"autumn": [12, 25],
+			"winter": [15, 25]
+		},
+		"depth_pref": ["shallow", "mid"],
+		"retrieve": "medium",
+		"vibration": "high",
+		"active_light": ["sunny", "overcast", "dusk_dawn"],
+		"rattle": true
+	},
+	"asp": {
+		"base_size_cm": [7, 10],
+		"season_size_adjustments": {
+			"spring": [7, 10],
+			"summer": [6, 9],
+			"autumn": [7, 11],
+			"winter": [6, 9]
+		},
+		"depth_pref": ["surface", "mid"],
+		"retrieve": "fast",
+		"vibration": "low",
+		"active_light": ["sunny", "overcast"],
+		"rattle": false
+	},
+	"perch": {
+		"base_size_cm": [5, 8],
+		"season_size_adjustments": {
+			"spring": [5, 8],
+			"summer": [4, 7],
+			"autumn": [5, 9],
+			"winter": [4, 7]
+		},
+		"depth_pref": ["shallow", "mid"],
+		"retrieve": "medium",
+		"vibration": "medium",
+		"active_light": ["sunny", "overcast"],
+		"rattle": false
+	},
+	"barbel": {
+		"base_size_cm": [8, 12],
+		"season_size_adjustments": {
+			"spring": [8, 12],
+			"summer": [7, 11],
+			"autumn": [9, 13],
+			"winter": [7, 11]
+		},
+		"depth_pref": ["mid", "bottom"],
+		"retrieve": "slow",
+		"vibration": "low",
+		"active_light": ["sunny", "overcast"],
+		"rattle": false
+	},
+	"catfish": {
+		"base_size_cm": [15, 30],
+		"season_size_adjustments": {
+			"spring": [15, 25],
+			"summer": [12, 20],
+			"autumn": [20, 30],
+			"winter": [20, 30]
+		},
+		"depth_pref": ["bottom"],
+		"retrieve": "slow",
+		"vibration": "medium",
+		"active_light": ["dusk_dawn", "night"],
+		"rattle": true
+	}
+}

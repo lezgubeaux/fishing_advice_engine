@@ -1,0 +1,13 @@
+{
+	"season": "late_spring",
+	"water_temp": 15,
+	"water_level": 0,
+	"clarity": 0.5,
+	"current": 1,
+	"wind": 2,
+	"sun_angle": 0.6,
+	"cloud_cover": 30,
+	"pressure_trend": "rising",
+	"forage_activity": 3,
+	"species": ["pike", "zander", "perch"]
+}

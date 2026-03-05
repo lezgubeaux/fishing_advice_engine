@@ -1,0 +1,103 @@
+{
+	"input_schema": {
+		"season": ["winter", "early_spring", "spring", "summer", "autumn"],
+		"water_temp_c": "number",
+		"water_level": ["low", "normal", "high"],
+		"water_clarity": ["clear", "slightly_stained", "muddy"],
+		"light_level": ["low", "medium", "high"],
+		"wind_strength": ["calm", "moderate", "strong"],
+		"current_strength": ["none", "slow", "moderate", "strong"],
+
+		"prey_signal": {
+			"optional": true,
+			"structure": {
+				"concentration": ["none", "scattered", "concentrated"],
+				"vertical_zone": ["surface", "shallow", "mid", "deep"],
+				"horizontal_zone": ["bank", "near", "mid_range", "far"]
+			}
+		}
+	},
+
+	"derived_outputs": {
+		"biological": {
+			"predator_depth_bias": [
+				"surface",
+				"very_shallow",
+				"shallow",
+				"mid",
+				"deep"
+			],
+			"activity_index": ["low", "medium", "high"],
+			"retrieve_bias": [
+				"very_slow",
+				"slow_controlled",
+				"moderate",
+				"fast_linear"
+			],
+			"vibration_pref": ["tight", "moderate", "wide"],
+			"size_bias": ["small", "match_bait", "large"]
+		},
+
+		"spatial": {
+			"resolved_prey_signal": {
+				"concentration": ["none", "scattered", "concentrated"],
+				"vertical_zone": ["surface", "shallow", "mid", "deep"],
+				"horizontal_zone": ["bank", "near", "mid_range", "far"]
+			},
+
+			"presentation_constraints": {
+				"required_cast_range": ["short", "medium", "long", "max"],
+				"precision_priority": "boolean"
+			}
+		}
+	},
+
+	"inference_rules": {
+		"prey_positioning": [
+			{
+				"conditions": {
+					"season": "winter",
+					"water_level": "high"
+				},
+				"infer": {
+					"concentration": "scattered",
+					"vertical_zone": "shallow",
+					"horizontal_zone": "bank",
+					"confidence": 0.7
+				}
+			},
+			{
+				"conditions": {
+					"season": "summer",
+					"light_level": "high",
+					"water_clarity": "clear"
+				},
+				"infer": {
+					"concentration": "scattered",
+					"vertical_zone": "mid",
+					"horizontal_zone": "mid_range",
+					"confidence": 0.6
+				}
+			},
+			{
+				"conditions": {
+					"wind_strength": "moderate",
+					"water_clarity": "slightly_stained"
+				},
+				"infer": {
+					"concentration": "patchy",
+					"vertical_zone": "shallow",
+					"horizontal_zone": "near",
+					"confidence": 0.5
+				}
+			}
+		]
+	},
+
+	"horizontal_zone_cast_mapping": {
+		"bank": "short",
+		"near": "medium",
+		"mid_range": "long",
+		"far": "max"
+	}
+}

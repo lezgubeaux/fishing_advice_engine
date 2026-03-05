@@ -1,0 +1,39 @@
+{
+	"taxonomy": {
+		"size_classes": [
+			{ "name": "micro", "length_cm": [1, 4], "weight_g": [1, 5] },
+			{ "name": "small", "length_cm": [5, 8], "weight_g": [5, 10] },
+			{ "name": "mid", "length_cm": [9, 12], "weight_g": [10, 20] },
+			{ "name": "large", "length_cm": [13, 20], "weight_g": [20, 40] },
+			{ "name": "huge", "length_cm": [20, 30], "weight_g": [40, 100] }
+		],
+		"weight_classes": ["light", "standard", "heavy"],
+		"materials": ["hard", "soft", "spoon", "spinner", "jig"]
+	},
+
+	"hydrodynamics": {
+		"actions": [
+			"tight_wobble",
+			"wide_wobble",
+			"tail_kick",
+			"sliding",
+			"rolling",
+			"jerky"
+		],
+		"vibration_levels": ["none", "low", "medium", "high"],
+		"rattle_levels": ["none", "soft", "strong"]
+	},
+
+	"presentation": {
+		"depth_zones": [
+			"surface",
+			"upper_mid",
+			"mid",
+			"lower_mid",
+			"bottom",
+			"structure"
+		],
+		"retrieve_styles": ["very_slow", "slow", "medium", "fast", "erratic"],
+		"color_groups": ["natural", "neon", "dark", "pearl", "contrast"]
+	}
+}
