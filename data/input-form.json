@@ -1,0 +1,108 @@
+{
+  "fields": [
+    {
+      "name": "species",
+      "type": "enum",
+      "options": ["zander", "pike", "asp", "perch", "barbel", "catfish"],
+      "default": "zander"
+    },
+    {
+      "name": "season",
+      "type": "enum",
+      "options": ["winter", "early_spring", "spring", "summer", "autumn"],
+      "default": "spring"
+    },
+    {
+      "name": "water_temp_c",
+      "type": "number",
+      "min": 0,
+      "max": 30,
+      "default": 15
+    },
+    {
+      "name": "water_level",
+      "type": "enum",
+      "options": ["low", "normal", "high"],
+      "default": "normal"
+    },
+    {
+      "name": "water_clarity",
+      "type": "enum",
+      "options": ["clear", "slightly_stained", "muddy"],
+      "default": "clear"
+    },
+    {
+      "name": "light_level",
+      "type": "enum",
+      "options": ["low", "medium", "high"],
+      "default": "medium"
+    },
+    {
+      "name": "wind_strength",
+      "type": "enum",
+      "options": ["calm", "moderate", "strong"],
+      "default": "calm"
+    },
+    {
+      "name": "current_strength",
+      "type": "enum",
+      "options": ["none", "slow", "moderate", "strong"],
+      "default": "slow"
+    },
+    {
+      "name": "sun_angle",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "description": "0 = horizon, 1 = overhead"
+    },
+    {
+      "name": "cloud_cover",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "description": "Percentage of sky covered by clouds"
+    },
+    {
+      "name": "pressure_trend",
+      "type": "enum",
+      "options": ["rising", "steady", "falling"],
+      "default": "steady"
+    },
+    {
+      "name": "forage_activity",
+      "type": "number",
+      "min": 0,
+      "max": 5,
+      "default": 3,
+      "description": "Estimated activity of prey (0=none, 5=high)"
+    },
+    {
+      "name": "prey_signal",
+      "type": "object",
+      "optional": true,
+      "fields": [
+        {
+          "name": "concentration",
+          "type": "enum",
+          "options": ["none", "scattered", "concentrated"],
+          "default": "none"
+        },
+        {
+          "name": "vertical_zone",
+          "type": "enum",
+          "options": ["surface", "shallow", "mid", "deep"],
+          "default": "mid"
+        },
+        {
+          "name": "horizontal_zone",
+          "type": "enum",
+          "options": ["bank", "near", "mid_range", "far"],
+          "default": "near"
+        }
+      ]
+    }
+  ]
+}
