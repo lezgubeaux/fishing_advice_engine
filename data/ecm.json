@@ -1,19 +1,19 @@
 {
 	"input_schema": {
-		"season": ["winter", "early_spring", "spring", "summer", "autumn"],
+		"season": "@definitions.seasons",
 		"water_temp_c": "number",
-		"water_level": ["low", "normal", "high"],
-		"water_clarity": ["clear", "slightly_stained", "muddy"],
-		"light_level": ["low", "medium", "high"],
-		"wind_strength": ["calm", "moderate", "strong"],
-		"current_strength": ["none", "slow", "moderate", "strong"],
+		"water_level": "@definitions.water_level",
+		"water_clarity": "@definitions.water_clarity",
+		"light_level": "@definitions.light_level",
+		"wind_strength": "@definitions.wind_strength",
+		"current_strength": "@definitions.current_strength",
 
 		"prey_signal": {
 			"optional": true,
 			"structure": {
-				"concentration": ["none", "scattered", "concentrated"],
-				"vertical_zone": ["surface", "shallow", "mid", "deep"],
-				"horizontal_zone": ["bank", "near", "mid_range", "far"]
+				"concentration": "@definitions.concentration",
+				"vertical_zone": "@definitions.vertical_zone",
+				"horizontal_zone": "@definitions.horizontal_zone"
 			}
 		}
 	},
@@ -28,21 +28,16 @@
 				"deep"
 			],
 			"activity_index": ["low", "medium", "high"],
-			"retrieve_bias": [
-				"very_slow",
-				"slow_controlled",
-				"moderate",
-				"fast_linear"
-			],
-			"vibration_pref": ["tight", "moderate", "wide"],
+			"retrieve_bias": "@definitions.retrieve_speed",
+			"vibration_pref": "@definitions.vibration_level",
 			"size_bias": ["small", "match_bait", "large"]
 		},
 
 		"spatial": {
 			"resolved_prey_signal": {
-				"concentration": ["none", "scattered", "concentrated"],
-				"vertical_zone": ["surface", "shallow", "mid", "deep"],
-				"horizontal_zone": ["bank", "near", "mid_range", "far"]
+				"concentration": "@definitions.concentration",
+				"vertical_zone": "@definitions.vertical_zone",
+				"horizontal_zone": "@definitions.horizontal_zone"
 			},
 
 			"presentation_constraints": {
@@ -94,6 +89,65 @@
 		]
 	},
 
+	"seasonal_defaults": {
+		"winter": {
+			"water_temp_c": 5,
+			"water_clarity": "clear",
+			"light_level": "low",
+			"current_strength": "slow",
+			"wind_strength": "calm"
+		},
+		"early_spring": {
+			"water_temp_c": 8,
+			"water_clarity": "muddy",
+			"light_level": "medium",
+			"current_strength": "moderate",
+			"wind_strength": "moderate"
+		},
+		"spring": {
+			"water_temp_c": 12,
+			"water_clarity": "slightly_stained",
+			"light_level": "medium",
+			"current_strength": "moderate",
+			"wind_strength": "moderate"
+		},
+		"summer": {
+			"water_temp_c": 22,
+			"water_clarity": "clear",
+			"light_level": "high",
+			"current_strength": "slow",
+			"wind_strength": "calm"
+		},
+		"top_summer": {
+			"water_temp_c": 28,
+			"water_clarity": "clear",
+			"light_level": "high",
+			"current_strength": "none",
+			"wind_strength": "calm",
+			"cloud_cover": 0
+		},
+		"autumn": {
+			"water_temp_c": 15,
+			"water_clarity": "slightly_stained",
+			"light_level": "medium",
+			"current_strength": "moderate",
+			"wind_strength": "moderate"
+		},
+		"late_autumn": {
+			"water_temp_c": 10,
+			"water_clarity": "slightly_stained",
+			"light_level": "low",
+			"current_strength": "moderate",
+			"wind_strength": "strong"
+		},
+		"early_winter": {
+			"water_temp_c": 6,
+			"water_clarity": "clear",
+			"light_level": "low",
+			"current_strength": "slow",
+			"wind_strength": "calm"
+		}
+	},
 	"horizontal_zone_cast_mapping": {
 		"bank": "short",
 		"near": "medium",

@@ -9,7 +9,7 @@
     {
       "name": "season",
       "type": "enum",
-      "options": ["winter", "early_spring", "spring", "summer", "autumn"],
+      "source": "definitions.seasons",
       "default": "spring"
     },
     {
@@ -22,31 +22,31 @@
     {
       "name": "water_level",
       "type": "enum",
-      "options": ["low", "normal", "high"],
+      "source": "definitions.water_level",
       "default": "normal"
     },
     {
       "name": "water_clarity",
       "type": "enum",
-      "options": ["clear", "slightly_stained", "muddy"],
+      "source": "definitions.water_clarity",
       "default": "clear"
     },
     {
       "name": "light_level",
       "type": "enum",
-      "options": ["low", "medium", "high"],
+      "source": "definitions.light_level",
       "default": "medium"
     },
     {
       "name": "wind_strength",
       "type": "enum",
-      "options": ["calm", "moderate", "strong"],
+      "source": "definitions.wind_strength",
       "default": "calm"
     },
     {
       "name": "current_strength",
       "type": "enum",
-      "options": ["none", "slow", "moderate", "strong"],
+      "source": "definitions.current_strength",
       "default": "slow"
     },
     {
@@ -68,7 +68,7 @@
     {
       "name": "pressure_trend",
       "type": "enum",
-      "options": ["rising", "steady", "falling"],
+      "source": "definitions.pressure_trend",
       "default": "steady"
     },
     {
@@ -87,19 +87,19 @@
         {
           "name": "concentration",
           "type": "enum",
-          "options": ["none", "scattered", "concentrated"],
+          "source": "definitions.concentration",
           "default": "none"
         },
         {
           "name": "vertical_zone",
           "type": "enum",
-          "options": ["surface", "shallow", "mid", "deep"],
+          "source": "definitions.vertical_zone",
           "default": "mid"
         },
         {
           "name": "horizontal_zone",
           "type": "enum",
-          "options": ["bank", "near", "mid_range", "far"],
+          "source": "definitions.horizontal_zone",
           "default": "near"
         }
       ]

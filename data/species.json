@@ -1,86 +1,86 @@
 {
-	"zander": {
-		"base_size_cm": [7, 12],
-		"season_size_adjustments": {
-			"spring": [7, 11],
-			"summer": [7, 10],
-			"autumn": [8, 15],
-			"winter": [6, 12]
-		},
-		"depth_pref": ["mid", "deep"],
-		"retrieve": "slow_to_medium",
-		"vibration": "medium",
-		"active_light": ["dusk_dawn", "night"],
-		"rattle": false
-	},
-	"pike": {
-		"base_size_cm": [12, 20],
-		"season_size_adjustments": {
-			"spring": [10, 18],
-			"summer": [8, 16],
-			"autumn": [12, 25],
-			"winter": [15, 25]
-		},
-		"depth_pref": ["shallow", "mid"],
-		"retrieve": "medium",
-		"vibration": "high",
-		"active_light": ["sunny", "overcast", "dusk_dawn"],
-		"rattle": true
-	},
-	"asp": {
-		"base_size_cm": [7, 10],
-		"season_size_adjustments": {
-			"spring": [7, 10],
-			"summer": [6, 9],
-			"autumn": [7, 11],
-			"winter": [6, 9]
-		},
-		"depth_pref": ["surface", "mid"],
-		"retrieve": "fast",
-		"vibration": "low",
-		"active_light": ["sunny", "overcast"],
-		"rattle": false
-	},
-	"perch": {
-		"base_size_cm": [5, 8],
-		"season_size_adjustments": {
-			"spring": [5, 8],
-			"summer": [4, 7],
-			"autumn": [5, 9],
-			"winter": [4, 7]
-		},
-		"depth_pref": ["shallow", "mid"],
-		"retrieve": "medium",
-		"vibration": "medium",
-		"active_light": ["sunny", "overcast"],
-		"rattle": false
-	},
-	"barbel": {
-		"base_size_cm": [8, 12],
-		"season_size_adjustments": {
-			"spring": [8, 12],
-			"summer": [7, 11],
-			"autumn": [9, 13],
-			"winter": [7, 11]
-		},
-		"depth_pref": ["mid", "bottom"],
-		"retrieve": "slow",
-		"vibration": "low",
-		"active_light": ["sunny", "overcast"],
-		"rattle": false
-	},
-	"catfish": {
-		"base_size_cm": [15, 30],
-		"season_size_adjustments": {
-			"spring": [15, 25],
-			"summer": [12, 20],
-			"autumn": [20, 30],
-			"winter": [20, 30]
-		},
-		"depth_pref": ["bottom"],
-		"retrieve": "slow",
-		"vibration": "medium",
-		"active_light": ["dusk_dawn", "night"],
-		"rattle": true
-	}
+  "zander": {
+    "base_size_cm": [7, 12],
+    "seasonal_patterns": {
+      "winter": { "size_cm": [6, 11], "retrieve": "slow", "depth": "deep" },
+      "early_spring": { "size_cm": [7, 10], "retrieve": "very_slow", "depth": "mid", "spawning": true },
+      "spring": { "size_cm": [7, 11], "retrieve": "slow", "depth": "mid", "spawning": true },
+      "summer": { "size_cm": [7, 10], "retrieve": "moderate", "depth": "deep" },
+      "top_summer": { "size_cm": [8, 12], "retrieve": "fast", "depth": "mid", "night_active": true },
+      "autumn": { "size_cm": [8, 14], "retrieve": "moderate", "depth": "mid" },
+      "late_autumn": { "size_cm": [9, 15], "retrieve": "slow", "depth": "deep" },
+      "early_winter": { "size_cm": [10, 16], "retrieve": "slow", "depth": "deep", "feeding_binge": true }
+    },
+    "vibration": "medium",
+    "active_light": ["dusk_dawn", "night"],
+    "rattle": false
+  },
+  "pike": {
+    "base_size_cm": [12, 20],
+    "seasonal_patterns": {
+      "winter": { "size_cm": [15, 25], "retrieve": "slow", "depth": "mid" },
+      "early_spring": { "size_cm": [12, 20], "retrieve": "slow", "depth": "shallow", "spawning": true },
+      "spring": { "size_cm": [10, 18], "retrieve": "moderate", "depth": "shallow" },
+      "summer": { "size_cm": [8, 16], "retrieve": "moderate", "depth": "mid" },
+      "top_summer": { "size_cm": [10, 20], "retrieve": "fast", "depth": "deep" },
+      "autumn": { "size_cm": [12, 25], "retrieve": "moderate", "depth": "mid" },
+      "late_autumn": { "size_cm": [15, 25], "retrieve": "slow", "depth": "mid" },
+      "early_winter": { "size_cm": [15, 30], "retrieve": "slow", "depth": "deep", "feeding_binge": true }
+    },
+    "vibration": "high",
+    "active_light": ["sunny", "overcast", "dusk_dawn"],
+    "rattle": true
+  },
+  "asp": {
+    "base_size_cm": [7, 10],
+    "seasonal_patterns": {
+      "winter": { "size_cm": [6, 9], "retrieve": "slow", "depth": "deep" },
+      "early_spring": { "size_cm": [7, 10], "retrieve": "moderate", "depth": "mid" },
+      "spring": { "size_cm": [7, 11], "retrieve": "fast", "depth": "surface" },
+      "summer": { "size_cm": [6, 9], "retrieve": "burn", "depth": "surface" },
+      "top_summer": { "size_cm": [6, 9], "retrieve": "burn", "depth": "surface" },
+      "autumn": { "size_cm": [7, 11], "retrieve": "fast", "depth": "surface" },
+      "late_autumn": { "size_cm": [8, 12], "retrieve": "moderate", "depth": "mid" },
+      "early_winter": { "size_cm": [7, 10], "retrieve": "slow", "depth": "deep" }
+    }
+  },
+  "perch": {
+    "base_size_cm": [5, 8],
+    "seasonal_patterns": {
+      "winter": { "size_cm": [4, 7], "retrieve": "slow", "depth": "deep" },
+      "early_spring": { "size_cm": [5, 8], "retrieve": "moderate", "depth": "mid" },
+      "spring": { "size_cm": [5, 8], "retrieve": "moderate", "depth": "shallow" },
+      "summer": { "size_cm": [4, 7], "retrieve": "fast", "depth": "mid" },
+      "top_summer": { "size_cm": [4, 7], "retrieve": "fast", "depth": "deep" },
+      "autumn": { "size_cm": [5, 9], "retrieve": "moderate", "depth": "mid" },
+      "late_autumn": { "size_cm": [6, 10], "retrieve": "slow", "depth": "deep" },
+      "early_winter": { "size_cm": [5, 8], "retrieve": "slow", "depth": "deep" }
+    }
+  },
+  "barbel": {
+    "base_size_cm": [8, 12],
+    "seasonal_patterns": {
+      "winter": { "size_cm": [7, 11], "retrieve": "slow", "depth": "bottom" },
+      "early_spring": { "size_cm": [8, 12], "retrieve": "slow", "depth": "bottom" },
+      "spring": { "size_cm": [8, 12], "retrieve": "moderate", "depth": "mid", "spawning": true },
+      "summer": { "size_cm": [7, 11], "retrieve": "moderate", "depth": "mid" },
+      "top_summer": { "size_cm": [7, 11], "retrieve": "moderate", "depth": "mid" },
+      "autumn": { "size_cm": [9, 13], "retrieve": "moderate", "depth": "mid" },
+      "late_autumn": { "size_cm": [9, 13], "retrieve": "slow", "depth": "bottom" },
+      "early_winter": { "size_cm": [8, 12], "retrieve": "slow", "depth": "bottom" }
+    }
+  },
+  "catfish": {
+    "base_size_cm": [15, 30],
+    "seasonal_patterns": {
+      "winter": { "size_cm": [20, 30], "retrieve": "none", "depth": "deep", "hibernation": true },
+      "early_spring": { "size_cm": [15, 25], "retrieve": "slow", "depth": "bottom" },
+      "spring": { "size_cm": [15, 25], "retrieve": "slow", "depth": "shallow", "spawning": true },
+      "summer": { "size_cm": [12, 20], "retrieve": "moderate", "depth": "mid" },
+      "top_summer": { "size_cm": [12, 20], "retrieve": "moderate", "depth": "deep" },
+      "autumn": { "size_cm": [20, 30], "retrieve": "moderate", "depth": "mid" },
+      "late_autumn": { "size_cm": [25, 40], "retrieve": "slow", "depth": "bottom" },
+      "early_winter": { "size_cm": [20, 30], "retrieve": "none", "depth": "deep" }
+    }
+  }
 }

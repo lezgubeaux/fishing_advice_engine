@@ -1,12 +1,44 @@
 <?php
 require_once 'engine/JsonReader.php';
+require_once 'engine/Config.php';
 
 try {
     $jsonReader = new JsonReader();
     $inputFormData = $jsonReader->load('input-form');
+    $ecmData = $jsonReader->load('ecm');
 } catch (Exception $e) {
     die("Error loading configuration: " . $e->getMessage());
 }
+
+// Season Detection using Config
+function detectSeason($geo) {
+    if ($geo !== 'EU') return 'spring';
+
+    $dayOfYear = (int)date('z') + 1; // 1 to 365/366
+    $thresholds = Config::CALENDAR_THRESHOLDS;
+
+    if ($dayOfYear < $thresholds['early_spring']) return 'winter';
+    if ($dayOfYear < $thresholds['spring'])       return 'early_spring';
+    if ($dayOfYear < $thresholds['summer'])       return 'spring';
+    if ($dayOfYear < $thresholds['top_summer'])   return 'summer';
+    if ($dayOfYear < $thresholds['autumn'])       return 'top_summer';
+    if ($dayOfYear < $thresholds['late_autumn'])  return 'autumn';
+    if ($dayOfYear < $thresholds['early_winter']) return 'late_autumn';
+    return 'early_winter';
+}
+
+$currentSeason = detectSeason(Config::GEO);
+$seasonalDefaults = $ecmData['seasonal_defaults'][$currentSeason] ?? [];
+
+// Apply seasonal defaults to input-form data for initial PHP load
+foreach ($inputFormData['fields'] as &$field) {
+    if ($field['name'] === 'season') {
+        $field['default'] = $currentSeason;
+    } elseif (isset($seasonalDefaults[$field['name']])) {
+        $field['default'] = $seasonalDefaults[$field['name']];
+    }
+}
+unset($field);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -19,7 +51,7 @@ try {
 <body>
     <pre>
 <?php
-print_r($inputFormData);
+// print_r($inputFormData);
 ?>
     </pre>
     <div class="container">
@@ -27,101 +59,134 @@ print_r($inputFormData);
 
         <form action="" method="GET">
             <div>
-                <label for="species">Species:</label>
-                <select name="species" id="species">
-                    <option value="zander" selected>Zander</option>
-                    <option value="pike">Pike</option>
-                    <option value="asp">Asp</option>
-                    <option value="perch">Perch</option>
-                    <option value="barbel">Barbel</option>
-                    <option value="catfish">Catfish</option>
-                </select>
+                <label>Species:</label>
+                <div class="checkbox-grid">
+                    <?php
+                    $field = array_values(array_filter($inputFormData['fields'], fn($f) => $f['name'] === 'species'))[0];
+                    foreach ($field['options'] as $option):
+                        $checked = ($option === ($field['default'] ?? '')) ? 'checked' : '';
+                        ?>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="species[]" value="<?= $option ?>" <?= $checked ?>>
+                            <span><?= ucfirst(str_replace('_', ' ', $option)) ?></span>
+                        </label>
+                    <?php endforeach; ?>
+                </div>
             </div>
 
             <div>
                 <label for="season">Season:</label>
                 <select name="season" id="season">
-                    <option value="winter">Winter</option>
-                    <option value="early_spring">Early Spring</option>
-                    <option value="spring" selected>Spring</option>
-                    <option value="summer">Summer</option>
-                    <option value="autumn">Autumn</option>
+                    <?php
+                    $field = array_values(array_filter($inputFormData['fields'], fn($f) => $f['name'] === 'season'))[0];
+                    foreach ($field['options'] as $option):
+                        $selected = ($option === ($field['default'] ?? '')) ? 'selected' : '';
+                        echo "                    <option value=\"$option\" $selected>" . ucfirst(str_replace('_', ' ', $option)) . "</option>\n";
+                    endforeach;
+                    ?>
                 </select>
             </div>
 
             <div>
                 <label for="water_temp_c">Water Temp (°C):</label>
-                <input type="number" name="water_temp_c" id="water_temp_c" min="0" max="30" value="15">
+                <?php $field = array_values(array_filter($inputFormData['fields'], fn($f) => $f['name'] === 'water_temp_c'))[0]; ?>
+                <input type="number" name="water_temp_c" id="water_temp_c" min="<?= $field['min'] ?>" max="<?= $field['max'] ?>" value="<?= $field['default'] ?>">
             </div>
 
             <div>
                 <label for="water_level">Water Level:</label>
                 <select name="water_level" id="water_level">
-                    <option value="low">Low</option>
-                    <option value="normal" selected>Normal</option>
-                    <option value="high">High</option>
+                    <?php
+                    $field = array_values(array_filter($inputFormData['fields'], fn($f) => $f['name'] === 'water_level'))[0];
+                    foreach ($field['options'] as $option):
+                        $selected = ($option === ($field['default'] ?? '')) ? 'selected' : '';
+                        echo "                    <option value=\"$option\" $selected>" . ucfirst(str_replace('_', ' ', $option)) . "</option>\n";
+                    endforeach;
+                    ?>
                 </select>
             </div>
 
             <div>
                 <label for="water_clarity">Water Clarity:</label>
                 <select name="water_clarity" id="water_clarity">
-                    <option value="clear" selected>Clear</option>
-                    <option value="slightly_stained">Slightly Stained</option>
-                    <option value="muddy">Muddy</option>
+                    <?php
+                    $field = array_values(array_filter($inputFormData['fields'], fn($f) => $f['name'] === 'water_clarity'))[0];
+                    foreach ($field['options'] as $option):
+                        $selected = ($option === ($field['default'] ?? '')) ? 'selected' : '';
+                        echo "                    <option value=\"$option\" $selected>" . ucfirst(str_replace('_', ' ', $option)) . "</option>\n";
+                    endforeach;
+                    ?>
                 </select>
             </div>
 
             <div>
                 <label for="light_level">Light Level:</label>
                 <select name="light_level" id="light_level">
-                    <option value="low">Low</option>
-                    <option value="medium" selected>Medium</option>
-                    <option value="high">High</option>
+                    <?php
+                    $field = array_values(array_filter($inputFormData['fields'], fn($f) => $f['name'] === 'light_level'))[0];
+                    foreach ($field['options'] as $option):
+                        $selected = ($option === ($field['default'] ?? '')) ? 'selected' : '';
+                        echo "                    <option value=\"$option\" $selected>" . ucfirst(str_replace('_', ' ', $option)) . "</option>\n";
+                    endforeach;
+                    ?>
                 </select>
             </div>
 
             <div>
                 <label for="wind_strength">Wind Strength:</label>
                 <select name="wind_strength" id="wind_strength">
-                    <option value="calm" selected>Calm</option>
-                    <option value="moderate">Moderate</option>
-                    <option value="strong">Strong</option>
+                    <?php
+                    $field = array_values(array_filter($inputFormData['fields'], fn($f) => $f['name'] === 'wind_strength'))[0];
+                    foreach ($field['options'] as $option):
+                        $selected = ($option === ($field['default'] ?? '')) ? 'selected' : '';
+                        echo "                    <option value=\"$option\" $selected>" . ucfirst(str_replace('_', ' ', $option)) . "</option>\n";
+                    endforeach;
+                    ?>
                 </select>
             </div>
 
             <div>
                 <label for="current_strength">Current Strength:</label>
                 <select name="current_strength" id="current_strength">
-                    <option value="none">None</option>
-                    <option value="slow" selected>Slow</option>
-                    <option value="moderate">Moderate</option>
-                    <option value="strong">Strong</option>
+                    <?php
+                    $field = array_values(array_filter($inputFormData['fields'], fn($f) => $f['name'] === 'current_strength'))[0];
+                    foreach ($field['options'] as $option):
+                        $selected = ($option === ($field['default'] ?? '')) ? 'selected' : '';
+                        echo "                    <option value=\"$option\" $selected>" . ucfirst(str_replace('_', ' ', $option)) . "</option>\n";
+                    endforeach;
+                    ?>
                 </select>
             </div>
 
             <div>
                 <label for="sun_angle">Sun Angle (0-1):</label>
-                <input type="number" name="sun_angle" id="sun_angle" step="0.1" min="0" max="1" value="0.5">
+                <?php $field = array_values(array_filter($inputFormData['fields'], fn($f) => $f['name'] === 'sun_angle'))[0]; ?>
+                <input type="number" name="sun_angle" id="sun_angle" step="<?= $field['step'] ?? '0.1' ?>" min="<?= $field['min'] ?>" max="<?= $field['max'] ?>" value="<?= $field['default'] ?>">
             </div>
 
             <div>
                 <label for="cloud_cover">Cloud Cover (%):</label>
-                <input type="number" name="cloud_cover" id="cloud_cover" min="0" max="100" value="30">
+                <?php $field = array_values(array_filter($inputFormData['fields'], fn($f) => $f['name'] === 'cloud_cover'))[0]; ?>
+                <input type="number" name="cloud_cover" id="cloud_cover" min="<?= $field['min'] ?>" max="<?= $field['max'] ?>" value="<?= $field['default'] ?>">
             </div>
 
             <div>
                 <label for="pressure_trend">Pressure Trend:</label>
                 <select name="pressure_trend" id="pressure_trend">
-                    <option value="rising">Rising</option>
-                    <option value="steady" selected>Steady</option>
-                    <option value="falling">Falling</option>
+                    <?php
+                    $field = array_values(array_filter($inputFormData['fields'], fn($f) => $f['name'] === 'pressure_trend'))[0];
+                    foreach ($field['options'] as $option):
+                        $selected = ($option === ($field['default'] ?? '')) ? 'selected' : '';
+                        echo "                    <option value=\"$option\" $selected>" . ucfirst(str_replace('_', ' ', $option)) . "</option>\n";
+                    endforeach;
+                    ?>
                 </select>
             </div>
 
             <div>
                 <label for="forage_activity">Forage Activity (0-5):</label>
-                <input type="number" name="forage_activity" id="forage_activity" min="0" max="5" value="3">
+                <?php $field = array_values(array_filter($inputFormData['fields'], fn($f) => $f['name'] === 'forage_activity'))[0]; ?>
+                <input type="number" name="forage_activity" id="forage_activity" min="<?= $field['min'] ?>" max="<?= $field['max'] ?>" value="<?= $field['default'] ?>">
             </div>
 
             <fieldset>
@@ -129,27 +194,40 @@ print_r($inputFormData);
                 <div>
                     <label for="prey_concentration">Concentration:</label>
                     <select name="prey_concentration" id="prey_concentration">
-                        <option value="none" selected>None</option>
-                        <option value="scattered">Scattered</option>
-                        <option value="concentrated">Concentrated</option>
+                        <?php
+                        $preySignal = array_values(array_filter($inputFormData['fields'], fn($f) => $f['name'] === 'prey_signal'))[0];
+                        $field = array_values(array_filter($preySignal['fields'], fn($f) => $f['name'] === 'concentration'))[0];
+                        foreach ($field['options'] as $option):
+                            $selected = ($option === ($field['default'] ?? '')) ? 'selected' : '';
+                            echo "                        <option value=\"$option\" $selected>" . ucfirst(str_replace('_', ' ', $option)) . "</option>\n";
+                        endforeach;
+                        ?>
                     </select>
                 </div>
                 <div>
                     <label for="prey_vertical_zone">Vertical Zone:</label>
                     <select name="prey_vertical_zone" id="prey_vertical_zone">
-                        <option value="surface">Surface</option>
-                        <option value="shallow">Shallow</option>
-                        <option value="mid" selected>Mid</option>
-                        <option value="deep">Deep</option>
+                        <?php
+                        $preySignal = array_values(array_filter($inputFormData['fields'], fn($f) => $f['name'] === 'prey_signal'))[0];
+                        $field = array_values(array_filter($preySignal['fields'], fn($f) => $f['name'] === 'vertical_zone'))[0];
+                        foreach ($field['options'] as $option):
+                            $selected = ($option === ($field['default'] ?? '')) ? 'selected' : '';
+                            echo "                        <option value=\"$option\" $selected>" . ucfirst(str_replace('_', ' ', $option)) . "</option>\n";
+                        endforeach;
+                        ?>
                     </select>
                 </div>
                 <div>
                     <label for="prey_horizontal_zone">Horizontal Zone:</label>
                     <select name="prey_horizontal_zone" id="prey_horizontal_zone">
-                        <option value="bank">Bank</option>
-                        <option value="near" selected>Near</option>
-                        <option value="mid_range">Mid Range</option>
-                        <option value="far">Far</option>
+                        <?php
+                        $preySignal = array_values(array_filter($inputFormData['fields'], fn($f) => $f['name'] === 'prey_signal'))[0];
+                        $field = array_values(array_filter($preySignal['fields'], fn($f) => $f['name'] === 'horizontal_zone'))[0];
+                        foreach ($field['options'] as $option):
+                            $selected = ($option === ($field['default'] ?? '')) ? 'selected' : '';
+                            echo "                        <option value=\"$option\" $selected>" . ucfirst(str_replace('_', ' ', $option)) . "</option>\n";
+                        endforeach;
+                        ?>
                     </select>
                 </div>
             </fieldset>
@@ -158,4 +236,29 @@ print_r($inputFormData);
             <button type="submit">Submit</button>
         </form>
     </div>
+
+    <script>
+    const seasonalDefaults = <?= json_encode($ecmData['seasonal_defaults']) ?>;
+
+    document.getElementById('season').addEventListener('change', function() {
+        const selectedSeason = this.value;
+        const defaults = seasonalDefaults[selectedSeason];
+        
+        if (defaults) {
+            Object.entries(defaults).forEach(([fieldId, value]) => {
+                const element = document.getElementById(fieldId);
+                if (element) {
+                    element.value = value;
+                    // Trigger flash effect to show user it changed
+                    element.style.transition = 'none';
+                    element.style.backgroundColor = 'rgba(56, 189, 248, 0.2)';
+                    setTimeout(() => {
+                        element.style.transition = 'background-color 0.5s ease';
+                        element.style.backgroundColor = '';
+                    }, 50);
+                }
+            });
+        }
+    });
+    </script>
 </body>

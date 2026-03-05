@@ -1,0 +1,24 @@
+{
+  "definitions": {
+    "seasons": [
+      "winter",
+      "early_spring",
+      "spring",
+      "summer",
+      "top_summer",
+      "autumn",
+      "late_autumn",
+      "early_winter"
+    ],
+    "water_level": ["low", "normal", "high"],
+    "water_clarity": ["clear", "slightly_stained", "stained", "muddy"],
+    "light_level": ["low", "medium", "high"],
+    "current_strength": ["none", "slow", "moderate", "strong"],
+    "wind_strength": ["calm", "moderate", "strong"],
+    "pressure_trend": ["rising", "steady", "falling"],
+    "vertical_zone": ["surface", "shallow", "mid", "deep", "bottom"],
+    "horizontal_zone": ["bank", "near", "mid_range", "far"],
+    "retrieve_speed": ["very_slow", "slow", "moderate", "fast", "burn"],
+    "vibration_level": ["none", "low", "medium", "high", "extreme"]
+  }
+}
