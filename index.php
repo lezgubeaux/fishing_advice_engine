@@ -1,20 +1,22 @@
 <?php
 require_once 'engine/JsonReader.php';
 require_once 'engine/Config.php';
+require_once 'engine/AdviceEngine.php';
 
 try {
     $jsonReader = new JsonReader();
     $inputFormData = $jsonReader->load('input-form');
     $ecmData = $jsonReader->load('ecm');
+    $speciesData = $jsonReader->load('species');
+    $definitions = $jsonReader->load('definitions');
 } catch (Exception $e) {
     die("Error loading configuration: " . $e->getMessage());
 }
 
-// Season Detection using Config
+// Season Detection
 function detectSeason($geo) {
     if ($geo !== 'EU') return 'spring';
-
-    $dayOfYear = (int)date('z') + 1; // 1 to 365/366
+    $dayOfYear = (int)date('z') + 1;
     $thresholds = Config::CALENDAR_THRESHOLDS;
 
     if ($dayOfYear < $thresholds['early_spring']) return 'winter';
@@ -28,14 +30,32 @@ function detectSeason($geo) {
 }
 
 $currentSeason = detectSeason(Config::GEO);
-$seasonalDefaults = $ecmData['seasonal_defaults'][$currentSeason] ?? [];
 
-// Apply seasonal defaults to input-form data for initial PHP load
-foreach ($inputFormData['fields'] as &$field) {
-    if ($field['name'] === 'season') {
-        $field['default'] = $currentSeason;
-    } elseif (isset($seasonalDefaults[$field['name']])) {
-        $field['default'] = $seasonalDefaults[$field['name']];
+// 1. Process Advice
+$engine = new AdviceEngine($ecmData, $speciesData, $definitions);
+$currentAdvice = null;
+
+if (!empty($_GET)) {
+    $currentAdvice = $engine->generateAdvice($_GET);
+}
+
+// 2. Prepare Defaults for Load
+if (empty($_GET)) {
+    // Initial Load - Apply Proactive Seasonal Defaults
+    $seasonalDefaults = $ecmData['seasonal_defaults'][$currentSeason] ?? [];
+    foreach ($inputFormData['fields'] as &$field) {
+        if ($field['name'] === 'season') {
+            $field['default'] = $currentSeason;
+        } elseif (isset($seasonalDefaults[$field['name']])) {
+            $field['default'] = $seasonalDefaults[$field['name']];
+        }
+    }
+} else {
+    // Form Submitted - Preserve USER Input as the new defaults
+    foreach ($inputFormData['fields'] as &$field) {
+        if (isset($_GET[$field['name']])) {
+            $field['default'] = $_GET[$field['name']];
+        }
     }
 }
 unset($field);
@@ -64,10 +84,16 @@ unset($field);
                     <?php
                     $field = array_values(array_filter($inputFormData['fields'], fn($f) => $f['name'] === 'species'))[0];
                     foreach ($field['options'] as $option):
-                        $checked = ($option === ($field['default'] ?? '')) ? 'checked' : '';
+                        $checked = false;
+                        if (is_array($field['default'])) {
+                            $checked = in_array($option, $field['default']);
+                        } else {
+                            $checked = ($option === ($field['default'] ?? ''));
+                        }
+                        $checkedStr = $checked ? 'checked' : '';
                         ?>
                         <label class="checkbox-item">
-                            <input type="checkbox" name="species[]" value="<?= $option ?>" <?= $checked ?>>
+                            <input type="checkbox" name="species[]" value="<?= $option ?>" <?= $checkedStr ?>>
                             <span><?= ucfirst(str_replace('_', ' ', $option)) ?></span>
                         </label>
                     <?php endforeach; ?>
@@ -235,6 +261,46 @@ unset($field);
             <br>
             <button type="submit">Submit</button>
         </form>
+
+        <?php if ($currentAdvice): ?>
+        <section class="advice-section">
+            <div class="advice-card">
+                <h2>Fishing Strategy Suggestion</h2>
+                
+                <div class="advice-grid">
+                    <div class="advice-item">
+                        <span class="advice-label">Prey Concentration</span>
+                        <span class="advice-value"><?= ucfirst($currentAdvice['prey_logic']['concentration']) ?></span>
+                    </div>
+                    <div class="advice-item">
+                        <span class="advice-label">Vertical Zone</span>
+                        <span class="advice-value"><?= ucfirst($currentAdvice['prey_logic']['vertical_zone']) ?></span>
+                    </div>
+                    <div class="advice-item">
+                        <span class="advice-label">Horizontal Zone</span>
+                        <span class="advice-value"><?= ucfirst($currentAdvice['prey_logic']['horizontal_zone']) ?></span>
+                    </div>
+                    <div class="advice-item">
+                        <span class="advice-label">Confidence</span>
+                        <span class="advice-value"><?= ($currentAdvice['prey_logic']['confidence'] * 100) ?>%</span>
+                        <div class="confidence-bg">
+                            <div class="confidence-fill" style="width: <?= ($currentAdvice['prey_logic']['confidence'] * 100) ?>%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <?php if (isset($currentAdvice['prey_logic']['note'])): ?>
+                <p style="margin-top: 1.5rem; color: var(--text-dim); font-size: 0.875rem; font-style: italic;">
+                    Note: <?= $currentAdvice['prey_logic']['note'] ?>
+                </p>
+                <?php endif; ?>
+
+                <div style="margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1rem; font-size: 0.75rem; color: var(--text-dim);">
+                    Generated at: <?= $currentAdvice['timestamp'] ?>
+                </div>
+            </div>
+        </section>
+        <?php endif; ?>
     </div>
 
     <script>
